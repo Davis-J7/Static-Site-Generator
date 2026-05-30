@@ -1,0 +1,130 @@
+body {
+  background-color: #14110f; /* Deep, smoky charcoal */
+  color: #d6cfc7; /* Ashy off-white */
+  font-family: "Luminari", "Georgia", serif;
+  line-height: 1.7;
+  margin: 0;
+  padding: 20px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+b {
+  font-weight: 900;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #e86a17; /* Bright ember orange */
+  margin-top: 24px;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 5px #000;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+h2 {
+  font-size: 2em;
+}
+
+h3 {
+  font-size: 1.5em;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1.2em;
+}
+
+a {
+  color: #d18d36; /* Golden/amber glow */
+  text-decoration: none;
+  border-bottom: 2px solid #d18d36;
+}
+
+a:hover {
+  color: #ffb74d; /* Brighter, hotter yellow-orange on hover */
+  border-color: #ffb74d;
+}
+
+ul,
+ol {
+  padding-left: 30px;
+}
+
+code {
+  background-color: #211b18;
+  border-radius: 6px;
+  color: #e6b065; /* Faded gold for inline code */
+  padding: 0.4em 0.6em;
+  font-family: "Courier New", monospace;
+}
+
+pre code {
+  padding: 0;
+}
+
+pre {
+  background-color: #211b18; /* Dark, burnt umber base */
+  border-radius: 6px;
+  padding: 1em;
+  overflow: auto;
+  box-shadow: 3px 3px 8px #050404;
+}
+
+blockquote {
+  background-color: #1c1512;
+  border-left: 4px solid #b84314; /* Deep, burnt red-orange */
+  padding-left: 2em;
+  margin-left: 0;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  padding-right: 0.5em;
+  color: #a89f91;
+  font-style: italic;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 3px solid #332621;
+  box-shadow: 4px 4px 10px #000;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14110f;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #332621; /* Warm, dark grey-brown */
+  border-radius: 6px;
+  border: 3px solid #14110f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #543b2e; /* Lighter burnt wood tone */
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #332621 #14110f;
+}
+
+::-webkit-scrollbar-corner {
+  background: #14110f;
+}

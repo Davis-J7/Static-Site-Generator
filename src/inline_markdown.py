@@ -2,6 +2,10 @@ import re
 from textnode import TextNode, TextType
 
 def split_nodes_delimiter(old_nodes, delimiter, text_type):
+    """
+    Splits a list of TextNodes by a specific delimiter (e.g., '**' for bold).
+    Returns a new list of TextNodes with the formatting applied.
+    """
     new_nodes = []
     for old_node in old_nodes:
         if old_node.text_type != TextType.TEXT:
@@ -22,16 +26,19 @@ def split_nodes_delimiter(old_nodes, delimiter, text_type):
     return new_nodes
 
 def extract_markdown_images(text):
+    """Uses regex to extract image alt-text and URLs from a markdown string."""
     pattern = r"!\[([^\[\]]*)\]\(([^\(\)]*)\)"
     matches = re.findall(pattern, text)
     return matches
 
 def extract_markdown_links(text):
+    """Uses regex to extract link text and URLs from a markdown string."""
     pattern = r"(?<!!)\[([^\[\]]*)\]\(([^\(\)]*)\)"
     matches = re.findall(pattern, text)
     return matches
 
 def split_nodes_image(old_nodes):
+    """Identifies image syntax in TextNodes and splits them into dedicated IMAGE nodes."""
     new_nodes = []
     for old_node in old_nodes:
         if old_node.text_type != TextType.TEXT:
@@ -61,6 +68,7 @@ def split_nodes_image(old_nodes):
     return new_nodes
 
 def split_nodes_link(old_nodes):
+    """Identifies link syntax in TextNodes and splits them into dedicated LINK nodes."""
     new_nodes = []
     for old_node in old_nodes:
         if old_node.text_type != TextType.TEXT:
@@ -84,6 +92,10 @@ def split_nodes_link(old_nodes):
     return new_nodes
 
 def text_to_textnodes(text):
+    """
+    The main pipeline for converting a raw markdown string into a list of TextNodes.
+    Processes delimiters, images, and links in sequence.
+    """
     nodes = [TextNode(text, TextType.TEXT)]
     nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
     nodes = split_nodes_delimiter(nodes, "*", TextType.ITALIC)

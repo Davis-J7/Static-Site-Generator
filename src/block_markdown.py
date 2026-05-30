@@ -2,6 +2,7 @@ from htmlnode import ParentNode, LeafNode
 from inline_markdown import text_to_textnodes
 from textnode import text_node_to_html_node
 
+# Block type constants
 block_type_paragraph = "paragraph"
 block_type_heading = "heading"
 block_type_code = "code"
@@ -12,6 +13,10 @@ block_type_hr = "hr"
 
 
 def markdown_to_blocks(markdown):
+    """
+    Splits a markdown document into a list of block strings.
+    Blocks are separated by double newlines.
+    """
     blocks = markdown.split("\n\n")
     filtered_blocks = []
     for block in blocks:
@@ -23,6 +28,9 @@ def markdown_to_blocks(markdown):
 
 
 def block_to_block_type(block):
+    """
+    Determines the type of a markdown block (e.g., heading, list, code).
+    """
     if block == "---":
         return block_type_hr
     lines = block.split("\n")
@@ -64,6 +72,10 @@ def block_to_block_type(block):
 
 
 def markdown_to_html_node(markdown):
+    """
+    The main pipeline for converting a full markdown document into a single 
+    parent HTMLNode (usually a <div>) containing all the block elements.
+    """
     blocks = markdown_to_blocks(markdown)
     children = []
     for block in blocks:
@@ -73,6 +85,7 @@ def markdown_to_html_node(markdown):
 
 
 def block_to_html_node(block):
+    """Router function that converts a markdown block into its corresponding HTMLNode."""
     block_type = block_to_block_type(block)
     if block_type == block_type_hr:
         return LeafNode("hr", "")
@@ -92,6 +105,7 @@ def block_to_html_node(block):
 
 
 def text_to_children(text):
+    """Converts a string of markdown text into a list of HTMLNode children."""
     text_nodes = text_to_textnodes(text)
     children = []
     for text_node in text_nodes:
@@ -101,6 +115,7 @@ def text_to_children(text):
 
 
 def paragraph_to_html_node(block):
+    """Converts a paragraph block into a <p> HTMLNode."""
     lines = block.split("\n")
     paragraph = " ".join(lines)
     children = text_to_children(paragraph)
@@ -108,6 +123,7 @@ def paragraph_to_html_node(block):
 
 
 def heading_to_html_node(block):
+    """Converts a heading block into an <hN> HTMLNode."""
     level = 0
     for char in block:
         if char == "#":
@@ -122,6 +138,7 @@ def heading_to_html_node(block):
 
 
 def code_to_html_node(block):
+    """Converts a code block into a <pre><code> structure."""
     if not block.startswith("```") or not block.endswith("```"):
         raise ValueError("Invalid code block")
     text = block[4:-3]
@@ -131,6 +148,7 @@ def code_to_html_node(block):
 
 
 def olist_to_html_node(block):
+    """Converts an ordered list block into an <ol> structure."""
     items = block.split("\n")
     html_items = []
     for item in items:
@@ -141,6 +159,7 @@ def olist_to_html_node(block):
 
 
 def ulist_to_html_node(block):
+    """Converts an unordered list block into a <ul> structure."""
     items = block.split("\n")
     html_items = []
     for item in items:
@@ -151,6 +170,7 @@ def ulist_to_html_node(block):
 
 
 def quote_to_html_node(block):
+    """Converts a blockquote into a <blockquote> HTMLNode."""
     lines = block.split("\n")
     new_lines = []
     for line in lines:

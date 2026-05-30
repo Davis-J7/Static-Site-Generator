@@ -2,6 +2,10 @@ import os
 import shutil
 
 def copy_files_recursive(source_dir_path, dest_dir_path):
+    """
+    Recursively copies all files and directories from source to destination.
+    Prints each file as it is copied.
+    """
     if not os.path.exists(dest_dir_path):
         os.mkdir(dest_dir_path)
 

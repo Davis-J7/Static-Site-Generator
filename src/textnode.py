@@ -2,6 +2,7 @@ from enum import Enum
 from htmlnode import LeafNode
 
 class TextType(Enum):
+    """Supported inline markdown types."""
     TEXT = "text"
     BOLD = "bold"
     ITALIC = "italic"
@@ -10,6 +11,14 @@ class TextType(Enum):
     IMAGE = "image"
 
 class TextNode:
+    """
+    Represents an inline markdown element before it is converted to HTML.
+    
+    Attributes:
+        text (str): The literal text content.
+        text_type (TextType): The type of formatting (bold, link, etc.).
+        url (str): The URL for links and images.
+    """
     def __init__(self, text, text_type, url=None):
         self.text = text
         self.text_type = text_type
@@ -27,6 +36,7 @@ class TextNode:
 
 
 def text_node_to_html_node(text_node):
+    """Converts a TextNode into a LeafNode (HTML representation)."""
     if text_node.text_type == TextType.TEXT:
         return LeafNode(None, text_node.text)
     if text_node.text_type == TextType.BOLD:
